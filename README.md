@@ -1,4 +1,20 @@
-# Evans 本編での OntoGPT 実験
+# Evans 本編に基づく集約オントロジー
+
+[集約オントロジーの実データ](ontology/data.yaml) と [LinkML スキーマ](ontology/aggregate.yaml) は、Evans『Domain-Driven Design』第6章の AGGREGATES 節に基づく。13 概念、11 述語、13 関係を収録する。各関係の `source` に節名、コピー済み `references/ddd.txt` の 1 始まりの行範囲、原文の日本語要旨を記載した。本文自体は収録していない。例えば `sed -n '6781,6784p' references/ddd.txt` で該当箇所を確認できる。
+
+`modality: rule` は設計上の規則を表し、`condition` に適用条件や例外を記載する。RDF ではすべての関係を `rdf:Statement` として出典・条件と共に出力し、定義的な関係だけを主語・述語 IRI・目的語の直接の辺としても出力する。規則は無条件の辺にしないため、`rdf:predicate` で述語 IRI を指定して記述文を問い合わせる。述語の意味と方向はスキーマの `Predicate` にある。
+
+以下のコマンドは Python 3.12 と uv を使い、初回は依存取得が必要。外部推論は使わない。
+
+```sh
+uv tool run --python 3.12 --from 'ontogpt==1.2.0' --with 'litellm==1.100.0' linkml-validate -s ontology/aggregate.yaml -C Ontology ontology/data.yaml
+uv tool run --python 3.12 --from 'ontogpt==1.2.0' --with 'litellm==1.100.0' python -m unittest discover -s ontology -p 'test_*.py' -v
+uv tool run --python 3.12 --from 'ontogpt==1.2.0' --with 'litellm==1.100.0' python ontology/export.py ontology/data.yaml aggregate.ttl
+```
+
+エクスポートは未知の述語、未登録の概念 ID、重複 ID、条件のない規則を拒否する。LinkML 検証とエクスポート検査を両方実行する。テストは不正な参照の拒否、述語 IRI による SPARQL 問い合わせ、条件付き規則が無条件の辺として出力されないことを確認する。
+
+## OntoGPT 抽出実験
 
 詳細は [実施報告](report.md) を参照。`relations.yaml` は分野固有の関係を指定しない LinkML テンプレート、`expected.yaml` は抽出前に固定した評価基準。本文と生成ログはローカル限定で `references/ddd.txt` と `local-run/` に置く。これらは `.gitignore` で除外する。
 

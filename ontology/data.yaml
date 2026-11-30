@@ -1,0 +1,88 @@
+concepts:
+  - {id: aggregate, label: 集約, definition: データ変更の単位として扱う関連オブジェクトのまとまり}
+  - {id: boundary, label: 境界, definition: 集約の内部を定める境界}
+  - {id: root, label: ルート, definition: 集約に含まれる唯一の特定のエンティティ}
+  - {id: entity, label: エンティティ, definition: 識別を持つモデル上のオブジェクト}
+  - {id: object, label: オブジェクト, definition: 集約を構成しうる関連オブジェクト}
+  - {id: internal_entity, label: 内部エンティティ, definition: 集約の境界内にあるルート以外のエンティティ}
+  - {id: external_object, label: 外部オブジェクト, definition: 集約の境界外にあるオブジェクト}
+  - {id: internal_object, label: 内部オブジェクト, definition: 集約の境界内にあるオブジェクト}
+  - {id: invariant, label: 不変条件, definition: データ変更時に維持すべき整合性規則}
+  - {id: global_identity, label: グローバルな識別, definition: 集約の外でも区別する識別}
+  - {id: local_identity, label: ローカルな識別, definition: 集約内でのみ一意である識別}
+  - {id: transaction, label: トランザクション, definition: データ変更を確定する処理単位}
+  - {id: deletion, label: 削除操作, definition: 集約を削除する操作}
+relations:
+  - subject: aggregate
+    predicate: groups
+    object: object
+    modality: definition
+    source: {section: AGGREGATES, lines: 6781-6784, summary: 集約はデータ変更の単位として扱う関連オブジェクトのまとまりである。}
+  - subject: aggregate
+    predicate: has_boundary
+    object: boundary
+    modality: definition
+    source: {section: AGGREGATES, lines: 6782-6785, summary: 各集約は境界を持つ。}
+  - subject: aggregate
+    predicate: has_root
+    object: root
+    modality: definition
+    source: {section: AGGREGATES, lines: 6782-6785, summary: 各集約はルートを持つ。}
+  - subject: boundary
+    predicate: defines_interior
+    object: aggregate
+    modality: definition
+    source: {section: AGGREGATES, lines: 6783-6785, summary: 境界は集約の内部を定める。}
+  - subject: root
+    predicate: is_a
+    object: entity
+    modality: definition
+    source: {section: AGGREGATES, lines: 6784-6800, summary: ルートは集約に含まれる唯一の特定のエンティティである。}
+  - subject: root
+    predicate: has_identity
+    object: global_identity
+    modality: rule
+    condition: 集約のルートについて。
+    source: {section: AGGREGATES, lines: 6920-6923, summary: ルートエンティティはグローバルな識別を持つ。}
+  - subject: internal_entity
+    predicate: has_identity
+    object: local_identity
+    modality: rule
+    condition: ルート以外の境界内部のエンティティについて。
+    source: {section: AGGREGATES, lines: 6800-6805, summary: ルート以外のエンティティの識別は集約内で区別できればよい。}
+  - subject: root
+    predicate: checks
+    object: invariant
+    modality: rule
+    condition: ルートは不変条件の検査に最終的な責任を持つ。
+    source: {section: AGGREGATES, lines: 6920-6922, summary: ルートは不変条件の検査に最終的な責任を持つ。}
+  - subject: external_object
+    predicate: references
+    object: root
+    modality: rule
+    condition: 境界外から保持できる集約内への参照はルートへの参照に限る。内部エンティティへの参照は一時的利用が許される。
+    source: {section: AGGREGATES, lines: 6924-6943, summary: 外部はルートへの参照を保持でき、内部エンティティへの参照は一時的にだけ使える。}
+  - subject: internal_object
+    predicate: accessed_through
+    object: root
+    modality: rule
+    condition: 境界外からのアクセスについて。一時的な参照は単一操作内で利用できる。
+    source: {section: AGGREGATES, lines: 6954-6960, summary: 境界内部へのアクセスはルートを通して制御し、一時参照を単一操作内で使える。}
+  - subject: internal_object
+    predicate: references
+    object: root
+    modality: rule
+    condition: 別の集約のルートへの参照を保持できる。
+    source: {section: AGGREGATES, lines: 6947-6947, summary: 集約内のオブジェクトは別の集約のルートへの参照を保持できる。}
+  - subject: deletion
+    predicate: removes
+    object: internal_object
+    modality: rule
+    condition: 集約を削除するとき、境界内のすべてを一度に削除する。
+    source: {section: AGGREGATES, lines: 6948-6950, summary: 削除操作は境界内のすべてを一度に取り除く。}
+  - subject: transaction
+    predicate: enforces
+    object: invariant
+    modality: rule
+    condition: 集約境界内のオブジェクトの変更をコミットするとき、集約全体の不変条件を満たす。
+    source: {section: AGGREGATES, lines: 6951-6953, summary: 集約内の変更のコミット時に集約全体の不変条件を満たす。}

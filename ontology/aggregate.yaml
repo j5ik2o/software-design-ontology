@@ -1,0 +1,93 @@
+id: https://w3id.org/software-design-ontology/aggregate/schema
+name: aggregate_ontology
+description: Evans の集約に関する概念と出典付き関係
+prefixes:
+  linkml: https://w3id.org/linkml/
+  agg: https://w3id.org/software-design-ontology/aggregate/
+default_prefix: agg
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Ontology:
+    tree_root: true
+    attributes:
+      concepts:
+        range: Concept
+        multivalued: true
+        inlined_as_list: true
+        required: true
+      relations:
+        range: Relation
+        multivalued: true
+        inlined_as_list: true
+        required: true
+  Concept:
+    attributes:
+      id:
+        identifier: true
+        pattern: '^[a-z][a-z_]*$'
+      label:
+        required: true
+      definition:
+        required: true
+  Relation:
+    attributes:
+      subject:
+        required: true
+        range: Concept
+      predicate:
+        required: true
+        range: Predicate
+      object:
+        required: true
+        range: Concept
+      modality:
+        required: true
+        range: Modality
+      condition:
+        description: 規範の適用条件または例外
+      source:
+        required: true
+        range: Source
+        inlined: true
+  Source:
+    attributes:
+      section:
+        required: true
+      lines:
+        required: true
+        pattern: '^[0-9]+-[0-9]+$'
+      summary:
+        required: true
+enums:
+  Predicate:
+    permissible_values:
+      has_boundary:
+        description: 主語が目的語を境界として持つ
+      has_root:
+        description: 主語が目的語をルートとして持つ
+      is_a:
+        description: 主語は目的語の一種である
+      groups:
+        description: 主語は目的語をひとまとまりにする
+      defines_interior:
+        description: 主語は目的語の内部を定める
+      checks:
+        description: 主語は目的語の検査に責任を持つ
+      has_identity:
+        description: 主語は目的語を識別の範囲として持つ
+      references:
+        description: 主語は目的語への参照を保持できる
+      accessed_through:
+        description: 主語は目的語を経由してアクセスされる
+      enforces:
+        description: 主語は目的語を満たすようにする
+      removes:
+        description: 主語は目的語を削除する
+  Modality:
+    permissible_values:
+      definition:
+        description: 本文による定義または説明
+      rule:
+        description: 著者の設計規則
