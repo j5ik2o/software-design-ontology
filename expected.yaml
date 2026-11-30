@@ -1,0 +1,27 @@
+# 抽出結果を見る前に本文1546–1574行から固定。意味が一致すれば表現は問わない。
+fragment: ch01-lines-1546-1574
+relations:
+  - subject: ref-des
+    predicate: 同じ意味
+    object: component instance
+    evidence_lines: [1550, 1552]
+  - subject: net
+    predicate: 接続する
+    object: あるインスタンスの特定のピンと別のインスタンスの特定のピン
+    evidence_lines: [1553, 1555]
+  - subject: pin
+    predicate: 属する
+    object: ちょうど一つの component instance
+    evidence_lines: [1556, 1571]
+  - subject: pin
+    predicate: 接続する
+    object: ちょうど一つの net
+    evidence_lines: [1556, 1571]
+  - subject: net
+    predicate: 持つ
+    object: topology
+    evidence_lines: [1572, 1574]
+  - subject: topology
+    predicate: 決める
+    object: net の要素の接続方法
+    evidence_lines: [1572, 1574]
