@@ -1,0 +1,36 @@
+id: https://example.org/relation-extraction
+name: relation_extraction
+title: 文章中の関係抽出
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/relation-extraction/
+default_prefix: ex
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Extraction:
+    tree_root: true
+    attributes:
+      relations:
+        range: Relation
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          本文の各関係を短い文章で記述し、relations: の後の同一行に半角セミコロンで区切って並べる。番号や箇条書きは使わない。各文章には主語、述語、目的語、原文根拠、必要な条件を含める。原文根拠は入力の表記を維持する。
+  Relation:
+    attributes:
+      subject:
+        required: true
+        description: 関係の主語を日本語で記述する。
+      predicate:
+        required: true
+        description: 主語と目的語を結ぶ述語を日本語で記述する。
+      object:
+        required: true
+        description: 関係の目的語を日本語で記述する。
+      evidence:
+        required: true
+        description: 関係を直接裏付ける原文の引用。原文の表記を維持する。
+      condition:
+        description: 関係に付く条件や様相を日本語で記述する。

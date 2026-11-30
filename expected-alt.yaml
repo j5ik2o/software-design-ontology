@@ -1,0 +1,13 @@
+# 抽出前に原文 1665〜1676 行から固定した関係
+fragment: ch01-lines-1665-1676
+relations:
+  - subject: 信号
+    predicate: クロック周期内に到着しない可能性がある
+    object: 信号の到着
+    condition: 経路が長すぎる場合
+  - subject: 信号が Net を通過すること
+    predicate: 数える
+    object: 1 hop
+  - subject: Net
+    predicate: 増加させうる
+    object: 渡された hop 数
