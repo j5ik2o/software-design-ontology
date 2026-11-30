@@ -39,7 +39,7 @@ uv tool run --offline --python 3.12 --from 'ontogpt==1.2.0' --with 'litellm==1.1
 
 ## 回復試験と章分割
 
-初回条件は `relations.yaml` のまま保存している。回復構成は `relations-recovery.yaml`、より強い引用指定の試行は `relations-recovery2.yaml`。上記コマンドの `-t` の値を変更し、次の引数を追加する。
+初回条件は `relations.yaml` のまま保存している。回復構成は `relations-recovery.yaml`。上記コマンドの `-t` の値を変更し、次の引数を追加する。
 
 ```sh
 --system-message '出力は指定キーと値の行だけにしてください。キーは変更せず、各値はキーと同じ行に記載してください。複数の値は半角セミコロンで区切り、箇条書きは禁止します。'
